@@ -1,0 +1,18 @@
+# 開発用にNode.js環境を含むslimイメージをベースとして使用
+FROM node:22-slim
+
+# コンテナ内のワーキングディレクトリを設定
+WORKDIR /app
+
+# package.jsonとpackage-lock.jsonを先にコピーして依存関係をインストールします
+# これにより、ソースコードを変更しても毎回npm installが走るのを防ぎ、ビルドキャッシュが効率的に利用されます
+COPY package*.json ./
+RUN npm install
+
+# アプリケーションのポートを公開します
+# Viteのデフォルトポートは5174です。Create React Appなどをお使いの場合は3000などに変更してください
+EXPOSE 5173
+
+# 開発サーバーを起動するコマンド
+# 'npm run dev' を実行することで、ファイルの変更を監視し、ホットリロードが有効になります
+CMD ["npm", "run", "dev"]
